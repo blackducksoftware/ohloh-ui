@@ -1,21 +1,21 @@
 # frozen_string_literal: true
 
 module JwtHelper
-  def build_jwt(user, valid_for_hours = 48)
+  DEFAULT_JWT_EXPIRY_HOURS = 1
+
+  def build_jwt(user, valid_for_hours = ENV.fetch('JWT_EXPIRY_HOURS', DEFAULT_JWT_EXPIRY_HOURS).to_f)
     exp = Time.now.to_i + (valid_for_hours * 60 * 60)
-    payload = { expiration: exp, user: user }
+    payload = { exp: exp, user: user }
     JWT.encode(payload, ENV.fetch('JWT_SECRET_API_KEY', nil), 'HS256')
   end
 
   def decode_jwt(jwt)
-    decoded_token = JWT.decode(jwt, ENV.fetch('JWT_SECRET_API_KEY', nil), true)
-    user = decoded_token[0]['user']
-
-    # Disable the token expiration in 48 hours
-    # expiration = decoded_token[0]['expiration']
-    # return nil if Time.zone.now > Time.zone.at(expiration)
-
-    Account.find_by(login: user)
+    decoded_token = JWT.decode(jwt, ENV.fetch('JWT_SECRET_API_KEY', nil), true,
+                               { algorithm: 'HS256', verify_expiration: true })
+    payload = decoded_token[0]
+    Account.find_by(login: payload['user'])
+  rescue JWT::ExpiredSignature
+    'JWT::ExpiredSignature'
   rescue JWT::DecodeError
     'JWT::DecodeError'
   end
@@ -25,6 +25,7 @@ module JwtHelper
     return jwt_decode_error if token.blank?
 
     account = decode_jwt(token)
+    return jwt_expired_error if account == 'JWT::ExpiredSignature'
     return jwt_decode_error if account == 'JWT::DecodeError'
     return auth_error unless account.present? && account.access.admin?
 
@@ -46,6 +47,10 @@ module JwtHelper
     end
 
     token
+  end
+
+  def jwt_expired_error
+    render json: { error: 'Authentication token has expired' }, status: :unauthorized
   end
 
   def jwt_decode_error
