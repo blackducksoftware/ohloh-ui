@@ -4,7 +4,7 @@ require 'ipaddr'
 require 'resolv'
 require 'uri'
 
-# rubocop:disable Metrics/ModuleLength
+# rubocop:disable-next Metrics/ModuleLength
 module SsrfUrlValidator
   extend ActiveSupport::Concern
 
@@ -184,4 +184,3 @@ module SsrfUrlValidator
     PRIVATE_RANGES.any? { |range| range.include?(ip) }
   end
 end
-# rubocop:enable Metrics/ModuleLength

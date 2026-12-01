@@ -6,6 +6,7 @@ class SsrfUrlValidatorTest < ActiveSupport::TestCase
   # Minimal host that includes the concern under test
   class DummyHost
     include SsrfUrlValidator
+
     public :safe_repo_url?
   end
 
@@ -199,6 +200,7 @@ class SsrfUrlValidatorTest < ActiveSupport::TestCase
 
   class DummyHostWithPin
     include SsrfUrlValidator
+
     public :pin_url_to_ip
   end
 
