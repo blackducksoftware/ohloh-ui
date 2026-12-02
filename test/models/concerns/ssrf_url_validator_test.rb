@@ -109,6 +109,11 @@ class SsrfUrlValidatorTest < ActiveSupport::TestCase
     _(@v.safe_repo_url?('http://git.unknown-host.example/repo')).must_equal false
   end
 
+  it 'fails closed when DNS times out on allowed host' do
+    Resolv.stubs(:getaddresses).with('github.com').raises(Resolv::ResolvTimeout)
+    _(@v.safe_repo_url?('https://github.com/user/repo')).must_equal false
+  end
+
   # --- IPv4-mapped IPv6 bypass prevention ---
 
   it 'blocks hostname resolving to ::ffff:127.0.0.1 (IPv4-mapped loopback)' do
@@ -234,5 +239,16 @@ class SsrfUrlValidatorTest < ActiveSupport::TestCase
   it 'returns nil-safe on blank input' do
     _(@p.pin_url_to_ip(nil)).must_be_nil
     _(@p.pin_url_to_ip('')).must_equal ''
+  end
+
+  it 'returns original URL when DNS times out during IP pinning' do
+    Resolv.stubs(:getaddresses).with('github.com').raises(Resolv::ResolvTimeout)
+    result = @p.pin_url_to_ip('http://github.com/user/repo.git')
+    _(result).must_equal 'http://github.com/user/repo.git'
+  end
+
+  it 'returns original URL for unparseable URI in pin_url_to_ip' do
+    result = @p.pin_url_to_ip('http://github.com/user repo.git')
+    _(result).must_equal 'http://github.com/user repo.git'
   end
 end

@@ -210,6 +210,22 @@ class MimeTypeSanitizerTest < ActiveSupport::TestCase
       _(status).must_equal 200
     end
 
+    it 'returns 406 when Accept header validation raises StandardError' do
+      String.any_instance.stubs(:split).raises(StandardError)
+      env = { 'HTTP_ACCEPT' => 'text/html' }
+      status, _headers, _body = @middleware.call(env)
+
+      _(status).must_equal 406
+    end
+
+    it 'returns 406 when Content-Type validation raises StandardError' do
+      String.any_instance.stubs(:split).raises(StandardError)
+      env = { 'CONTENT_TYPE' => 'application/json' }
+      status, _headers, _body = @middleware.call(env)
+
+      _(status).must_equal 406
+    end
+
     it 'handles special characters in MIME types' do
       env = { 'HTTP_ACCEPT' => 'application/vnd.api+json' }
       status, _headers, _body = @middleware.call(env)
