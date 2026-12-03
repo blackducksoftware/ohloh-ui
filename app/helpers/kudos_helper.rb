@@ -43,13 +43,11 @@ module KudosHelper
     confirm = kudo_delete_link_confirm(kudo)
     return nil unless confirm
 
-    haml_tag :a, href: kudo_path(kudo), class: 'btn kudo-btn btn-mini',
-                 data: { method: :delete, confirm: confirm } do
-      haml_tag :i, class: 'rescind-kudos' do
-        haml_concat thumbs_down_svg_icon
-      end
-      haml_tag :span, I18n.t('kudos.undo')
-    end
+    concat content_tag(:a, href: kudo_path(kudo), class: 'btn kudo-btn btn-mini',
+                           data: { method: :delete, confirm: confirm }) {
+      content_tag(:i, thumbs_down_svg_icon, class: 'rescind-kudos') +
+        content_tag(:span, I18n.t('kudos.undo'))
+    }
   end
 
   def kudos_grouped_sent(sent_kudos)
@@ -141,13 +139,12 @@ module KudosHelper
   def give_kudos_button(target)
     label = I18n.t('kudos.give_kudos_to', name: kudo_target_name(target))
     path = kudos_button_path(target)
-    haml_tag :div do
-      haml_tag :a, href: '#', class: 'btn kudo-btn btn-primary btn-mini',
-                   onclick: "tb_show('#{label}', '#{path}', false); return false;" do
-        haml_concat thumbs_up_svg_icon
-        haml_concat I18n.t('kudos.give_kudos')
-      end
-    end
+    concat content_tag(:div) {
+      content_tag(:a, href: '#', class: 'btn kudo-btn btn-primary btn-mini',
+                      onclick: "tb_show('#{label}', '#{path}', false); return false;") {
+        thumbs_up_svg_icon + I18n.t('kudos.give_kudos')
+      }
+    }
   end
 
   def kudo_account_link(kudo)
