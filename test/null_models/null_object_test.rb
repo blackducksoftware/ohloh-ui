@@ -17,6 +17,12 @@ class NullObjectTest < ActiveSupport::TestCase
     end
   end
 
+  describe 'empty?' do
+    it 'should return true' do
+      _(null_object.empty?).must_equal true
+    end
+  end
+
   describe 'nought_methods' do
     it 'should create methods that return zero' do
       NullObject.nought_methods :test

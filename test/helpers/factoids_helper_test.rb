@@ -148,18 +148,21 @@ class FactoidsHelperTest < ActionView::TestCase
       expected_type = factoid.category.to_s
       expected_url  = project_factoids_path(@project, anchor: factoid.type)
 
-      expects(:haml_tag).with(:span, class: expected_type).yields
-      expects(:haml_tag).with(:a, href: expected_url).yields
-      expects(:concat).with(expected_text)
+      expects(:concat).with do |html|
+        s = html.to_s
+        s.include?(expected_type) && s.include?(expected_text) && s.include?(expected_url)
+      end
       get_factoid_display(:comments)
     end
 
     it 'should pass text, type and url from factiod_info to haml_tag and concat for unknown factoid' do
       @analysis.stubs(:factoids).returns([])
 
-      expects(:haml_tag).with(:span, class: 'warning').yields
-      expects(:haml_tag).with(:a, href: nil).yields
-      expects(:concat).with(I18n.t('factoids.comments_unknown_inline'))
+      expected_text = I18n.t('factoids.comments_unknown_inline')
+      expects(:concat).with do |html|
+        s = html.to_s
+        s.include?('warning') && s.include?(expected_text)
+      end
       get_factoid_display(:comments)
     end
   end

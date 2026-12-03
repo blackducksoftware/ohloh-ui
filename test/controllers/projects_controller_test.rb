@@ -1093,6 +1093,14 @@ class ProjectsControllerTest < ActionController::TestCase
       assert_redirected_to 'http://test.host/p/metro-1'
     end
   end
+
+  describe 'project_filters find_projects error handling' do
+    it 'raises ParamRecordNotFound when find_projects_by_params raises StandardError' do
+      Project.stubs(:not_deleted).raises(StandardError)
+      get :index, params: { query: 'something' }
+      assert_response :not_found
+    end
+  end
 end
 
 # TODO: Remove dependence on code_locations and repositories when we remove Forge.
