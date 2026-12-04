@@ -166,6 +166,19 @@ class AlterPasswordsControllerTest < ActionController::TestCase
     end
   end
 
+  describe 'ActiveRecordError rescue' do
+    it 'must notify airbrake and return 422 when ActiveRecordError occurs in transaction' do
+      oldpassword = PasswordGenerator.generate
+      account = create(:account, password: oldpassword)
+      login_as account
+      Account.any_instance.stubs(:reset_remember_token!).raises(ActiveRecord::ActiveRecordError, 'db error')
+      Airbrake.expects(:notify)
+      put :update, params: { id: account.login,
+                             account: { current_password: oldpassword, password: PasswordGenerator.generate } }
+      assert_response :unprocessable_entity
+    end
+  end
+
   describe 'flash messages' do
     it 'must show success flash on password change' do
       oldpassword = PasswordGenerator.generate

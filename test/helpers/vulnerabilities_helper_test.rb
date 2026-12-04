@@ -121,4 +121,25 @@ class VulnerabilitiesHelperTest < ActionView::TestCase
       _(sort_releases_by_version_number(Release.all)).must_equal [rel6, rel8, rel7, rel10, rel4, rel11, rel3, rel2, rel1, rel9, rel5]
     end
   end
+
+  describe 'vulnerability_detail_page_url' do
+    it 'returns bdsa path when cve_id starts with BDSA' do
+      result = vulnerability_detail_page_url('BDSA-2021-0001')
+      _(result).must_equal '/vulnerabilities/bdsa/BDSA-2021-0001'
+    end
+  end
+
+  describe 'vulnerability_related_record' do
+    it 'returns cve_id for BDSA when found in vulnerability_data' do
+      CveBdsa.create!(bdsa_id: 'BDSA-2021-0001', cve_id: 'CVE-2021-1234')
+      result = vulnerability_related_record('BDSA-2021-0001', ['CVE-2021-1234'])
+      _(result).must_equal 'CVE-2021-1234'
+    end
+
+    it 'returns bdsa_id for CVE when found in vulnerability_data' do
+      CveBdsa.create!(cve_id: 'CVE-2021-1234', bdsa_id: 'BDSA-2021-0001')
+      result = vulnerability_related_record('CVE-2021-1234', ['BDSA-2021-0001'])
+      _(result).must_equal 'BDSA-2021-0001'
+    end
+  end
 end

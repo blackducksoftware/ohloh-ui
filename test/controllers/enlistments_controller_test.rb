@@ -152,6 +152,26 @@ class EnlistmentsControllerTest < ActionController::TestCase
     _(@enlistment.reload.allowed_fyles).must_equal 'debian'
   end
 
+  it 'update renders edit_allowed_files on failure when allowed_fyles param present' do
+    login_as @account
+    ApiAccess.stubs(:available?).returns(false)
+    Enlistment.any_instance.stubs(:update).returns(false)
+    put :update, params: { project_id: @project_id, id: @enlistment.id,
+                           enlistment: { allowed_fyles: 'some_path' } }
+    assert_template :edit_allowed_files
+    assert_response :unprocessable_entity
+  end
+
+  it 'update renders edit on failure when allowed_fyles param absent' do
+    login_as @account
+    ApiAccess.stubs(:available?).returns(false)
+    Enlistment.any_instance.stubs(:update).returns(false)
+    put :update, params: { project_id: @project_id, id: @enlistment.id,
+                           enlistment: { ignore: 'some_ignore' } }
+    assert_template :edit
+    assert_response :unprocessable_entity
+  end
+
   describe 'destroy' do
     it 'destroy successfully' do
       login_as @account

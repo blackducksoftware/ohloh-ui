@@ -91,6 +91,22 @@ class Api::V1::ProjectsControllerTest < ActionController::TestCase
     end
   end
 
+  describe 'create#subscription', type: :controller do
+    it 'creates code location subscription and returns created when project saves with enlistments' do
+      project = create(:project)
+      enlistment = create(:enlistment, project: project)
+      @controller.stubs(:build_project).returns(project)
+      project.stubs(:save).returns(true)
+      project.stubs(:enlistments).returns(stub(exists?: true, last: enlistment))
+      CodeLocationSubscription.expects(:create).with(
+        code_location_id: enlistment.code_location_id,
+        client_relation_id: project.id
+      )
+      post :create, params: { JWT: @admin_jwt }, format: :json
+      assert_response :created
+    end
+  end
+
   describe 'create#fetchDescription', type: :controller do
     it 'it should fetch description from githubURl' do
       VCR.use_cassette('CreateProjectFromMatchURL, :record => :none') do

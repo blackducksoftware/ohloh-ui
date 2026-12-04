@@ -43,11 +43,11 @@ module KudosHelper
     confirm = kudo_delete_link_confirm(kudo)
     return nil unless confirm
 
-    concat(content_tag(:a, href: kudo_path(kudo), class: 'command btn btn-minier btn-primary',
-                           data: { method: :delete, confirm: confirm }) do
-      content_tag(:i, '', class: 'icon-undo rescind-kudos') +
+    concat content_tag(:a, href: kudo_path(kudo), class: 'btn kudo-btn btn-mini',
+                           data: { method: :delete, confirm: confirm }) {
+      content_tag(:i, thumbs_down_svg_icon, class: 'rescind-kudos') +
         content_tag(:span, I18n.t('kudos.undo'))
-    end)
+    }
   end
 
   def kudos_grouped_sent(sent_kudos)
@@ -80,6 +80,40 @@ module KudosHelper
 
   private
 
+  def kudos_button_path(target)
+    if target.is_a?(Account)
+      new_kudo_path(account_id: target.to_param)
+    else
+      new_kudo_path(contribution_id: target.id)
+    end
+  end
+
+  def thumbs_down_svg_icon
+    svg_attrs = 'class="kudo-btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' \
+                'fill="none" stroke="currentColor" stroke-width="2" ' \
+                'stroke-linecap="round" stroke-linejoin="round"'
+    path1 = 'M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3z'
+    path2 = 'M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17'
+    "<svg #{svg_attrs}><path d=\"#{path1}\"/><path d=\"#{path2}\"/></svg>".html_safe
+  end
+
+  def undo_svg_icon
+    svg_attrs = 'class="kudo-btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' \
+                'fill="none" stroke="currentColor" stroke-width="2" ' \
+                'stroke-linecap="round" stroke-linejoin="round"'
+    "<svg #{svg_attrs}><polyline points=\"1 4 1 10 7 10\"/>" \
+    '<path d="M3.51 15a9 9 0 1 0 .49-3.2"/></svg>'.html_safe
+  end
+
+  def thumbs_up_svg_icon
+    svg_attrs = 'class="kudo-btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' \
+                'fill="none" stroke="currentColor" stroke-width="2" ' \
+                'stroke-linecap="round" stroke-linejoin="round"'
+    path1 = 'M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z'
+    path2 = 'M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3'
+    "<svg #{svg_attrs}><path d=\"#{path1}\"/><path d=\"#{path2}\"/></svg>".html_safe
+  end
+
   def kudo_button_target_account(target)
     case target
     when Account
@@ -104,15 +138,13 @@ module KudosHelper
 
   def give_kudos_button(target)
     label = I18n.t('kudos.give_kudos_to', name: kudo_target_name(target))
-    path = if target.is_a?(Account)
-             new_kudo_path(account_id: target.to_param)
-           else
-             new_kudo_path(contribution_id: target.id)
-           end
-    concat(content_tag(:div) do
-      content_tag(:a, I18n.t('kudos.give_kudos'), href: '#', class: 'btn kudo-btn btn-primary btn-mini',
-                                                  onclick: "tb_show('#{label}', '#{path}', false); return false;")
-    end)
+    path = kudos_button_path(target)
+    concat content_tag(:div) {
+      content_tag(:a, href: '#', class: 'btn kudo-btn btn-primary btn-mini',
+                      onclick: "tb_show('#{label}', '#{path}', false); return false;") {
+        thumbs_up_svg_icon + I18n.t('kudos.give_kudos')
+      }
+    }
   end
 
   def kudo_account_link(kudo)
