@@ -55,7 +55,7 @@
         %h3.edit-section-title= t('.description')
       .edit-field-group
         = f.label :description, t('.description'), class: 'edit-field-label'
-        = find_and_preserve f.text_area(:description, max_length: 800, class: 'edit-field-textarea', rows: '8', placeholder: t('.description'))
+        = f.text_area(:description, max_length: 800, class: 'edit-field-textarea', rows: '8', placeholder: t('.description'))
         - error_tag @organization, :description
 
     .edit-section

@@ -1,6 +1,6 @@
 .post-card{ class: (post.account.access.admin? ? 'post-card-admin' : '') }
   .post-card-body
-    != find_and_preserve(markdown_format(post.body))
+    != markdown_format(post.body)
   .post-card-footer
     .post-card-author
       .post-card-avatar

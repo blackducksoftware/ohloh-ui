@@ -44,8 +44,8 @@
 
           .edit-field-group
             %label.edit-field-label{ for: 'project_description' }= t('.description')
-            = find_and_preserve(f.text_area(:description, max_length: 800, class: 'edit-field-textarea',
-                                            placeholder: t('.description')))
+            = f.text_area(:description, max_length: 800, class: 'edit-field-textarea',
+                          placeholder: t('.description'))
             - error_tag @project, :description
 
           .edit-form-actions

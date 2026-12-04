@@ -1,6 +1,6 @@
 .edit-field-group
   %label.edit-field-label{ for: 'manage_message' }= t('.message_label')
-  = find_and_preserve(form.text_area(:message, rows: 8, max_length: 200, class: 'edit-field-textarea manager-textarea'))
+  = form.text_area(:message, rows: 8, max_length: 200, class: 'edit-field-textarea manager-textarea')
   .manager-form-hints
     %p.edit-field-hint= t('.message_help1', target_type: @parent.class.to_s.downcase)
     %p.edit-field-hint= t('.message_help2')

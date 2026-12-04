@@ -30,8 +30,8 @@
 .control-group
   = f.label :description, t('.license_text'), class: 'control-label'
   .controls
-    = find_and_preserve(f.text_area(:description, max_length: 50_000, rows: 10,
-      class: 'form-control edit-description'))
+    = f.text_area(:description, max_length: 50_000, rows: 10,
+      class: 'form-control edit-description')
     - error_tag @license, :description
     .clearfix
     %p.help-block= t('.license_help')
