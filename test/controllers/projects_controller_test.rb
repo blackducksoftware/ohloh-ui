@@ -20,9 +20,9 @@ class ProjectsControllerTest < ActionController::TestCase
     login_as nil
     get :index, params: { query: 'foo' }
     assert_response :ok
-    assert_select "div.well#project_#{project1.id}", true
-    assert_select "div.well#project_#{project2.id}", true
-    assert_select "div.well#project_#{project3.id}", false
+    assert_select "div#project_#{project1.id}", true
+    assert_select "div#project_#{project2.id}", true
+    assert_select "div#project_#{project3.id}", false
   end
 
   it 'index should handle the q param for unlogged users' do
@@ -32,9 +32,9 @@ class ProjectsControllerTest < ActionController::TestCase
     login_as nil
     get :index, params: { q: 'foo' }
     assert_response :ok
-    assert_select "div.well#project_#{project1.id}", true
-    assert_select "div.well#project_#{project2.id}", true
-    assert_select "div.well#project_#{project3.id}", false
+    assert_select "div#project_#{project1.id}", true
+    assert_select "div#project_#{project2.id}", true
+    assert_select "div#project_#{project3.id}", false
   end
 
   it 'index should handle query param that matches no project' do
@@ -287,12 +287,23 @@ class ProjectsControllerTest < ActionController::TestCase
       assert_response :ok
     end
 
+    it 'renders long project names as abbreviations in the nutshell heading' do
+      project_name = 'test1-39923494-2855-4e8b-9a64-04a073403f1a'
+      project = create(:project, name: project_name)
+
+      get :show, params: { id: project.to_param }
+
+      assert_response :ok
+      assert_select 'h3 abbr[title=?]', project_name, count: 2
+      _(response.body).wont_include '&lt;abbr'
+    end
+
     it 'must strip tags from description' do
       project.update! description: "foo \n <link>"
 
       get :show, params: { id: project.vanity_url }
 
-      _(assert_select('p')[3].text).must_equal "foo \n "
+      _(assert_select('p')[1].text).must_equal "foo \n "
     end
 
     it 'show accepts being called via api' do
@@ -753,8 +764,8 @@ class ProjectsControllerTest < ActionController::TestCase
     login_as nil
     get :edit, params: { id: create(:project).id }
     assert_response :ok
-    assert_select 'input.save', 0
-    assert_select '.needs_login.save', 1
+    assert_select 'input.edit-save-btn', 0
+    assert_select '.needs_login.edit-save-btn', 1
   end
 
   it 'edit should enable save button for managers' do
@@ -764,16 +775,16 @@ class ProjectsControllerTest < ActionController::TestCase
     login_as manager
     get :edit, params: { id: project.id }
     assert_response :ok
-    assert_select 'input.save', 1
-    assert_select '.disabled.save', 0
+    assert_select 'input.edit-save-btn', 1
+    assert_select '.disabled.edit-save-btn', 0
   end
 
   it 'edit should enable save button for admins' do
     login_as create(:admin)
     get :edit, params: { id: create(:project).id }
     assert_response :ok
-    assert_select 'input.save', 1
-    assert_select '.disabled.save', 0
+    assert_select 'input.edit-save-btn', 1
+    assert_select '.disabled.edit-save-btn', 0
   end
 
   it 'edit should populate the form' do
@@ -807,7 +818,7 @@ class ProjectsControllerTest < ActionController::TestCase
     put :update, params: { id: project.id, project: { name: '' } }
     assert_response :unprocessable_entity
     _(project.reload.name).must_equal 'KoolOSSProject123'
-    assert_select 'input.save', 1
+    assert_select 'input.edit-save-btn', 1
     assert_select 'p.error[rel="name"]', 1
   end
 
@@ -818,7 +829,7 @@ class ProjectsControllerTest < ActionController::TestCase
     assert_response :unprocessable_entity
     _(project.reload.vanity_url.blank?).must_equal false
     assert_response :unprocessable_entity
-    assert_select 'input.save', 1
+    assert_select 'input.edit-save-btn', 1
     assert_select 'p.error[rel="vanity_url"]', 1
   end
 
@@ -1079,6 +1090,14 @@ class ProjectsControllerTest < ActionController::TestCase
 
       _(flash[:notice]).must_equal I18n.t('projects.report_outdated.notification')
       _(project.reload.reported_at).wont_be_nil
+    end
+  end
+
+  describe 'project_filters find_projects error handling' do
+    it 'raises ParamRecordNotFound when find_projects_by_params raises StandardError' do
+      Project.stubs(:not_deleted).raises(StandardError)
+      get :index, params: { query: 'something' }
+      assert_response :not_found
     end
   end
 end

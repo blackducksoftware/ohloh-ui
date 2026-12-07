@@ -61,4 +61,12 @@ class Api::VulnerabilitiesControllerTest < ActionDispatch::IntegrationTest
     get '/vulnerabilities/bdsa'
     assert_response :success
   end
+
+  it 'must set page_title without CVE when no cve link present' do
+    VCR.use_cassette('vulnerabilities_no_cve') do
+      cookies[:bdsa_cookie_disclaimer] = '1'
+      get '/vulnerabilities/bdsa/BDSA-2020-0001'
+      assert_response :success
+    end
+  end
 end

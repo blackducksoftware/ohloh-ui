@@ -55,10 +55,10 @@ class CompareProjectCsvDecorator
     super
   end
 
-  def respond_to_missing?(method)
-    @url_decorator.respond_to?(method) ||
-      @analysis_decorator.respond_to?(method) ||
-      @project.respond_to?(method)
+  def respond_to_missing?(method, include_private = false)
+    @url_decorator.respond_to?(method, include_private) ||
+      @analysis_decorator.respond_to?(method, include_private) ||
+      @project.respond_to?(method, include_private)
   end
 
   private

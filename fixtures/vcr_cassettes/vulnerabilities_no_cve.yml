@@ -1,0 +1,64 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://vcrlocalhost/auth
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - ohloh-ui
+      Host:
+      - vcrlocalhost
+      Authorization:
+      - key
+      Content-Type:
+      - application/json
+  response:
+    status:
+      code: 200
+      message: ''
+    headers:
+      Content-Type:
+      - application/json;charset=utf-8
+    body:
+      encoding: UTF-8
+      string: '{"jsonWebToken":"test_token_no_cve","expiresInMillis":60000}'
+  recorded_at: Fri, 01 Jan 2021 00:00:00 GMT
+- request:
+    method: get
+    uri: https://vcrlocalhost/bdsa/BDSA-2020-0001
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - vcrlocalhost
+      Authorization:
+      - Bearer test_token_no_cve
+      Content-Type:
+      - application/json
+  response:
+    status:
+      code: 200
+      message: ''
+    headers:
+      Content-Type:
+      - application/json;charset=utf-8
+    body:
+      encoding: UTF-8
+      string: '{"title":"Test Vuln No CVE","description":"Test description without CVE
+        link","publishedDate":"2020-01-01T00:00:00.000Z","lastModifiedDate":"2020-01-02T00:00:00.000Z","cvss2":{"baseScore":5.0,"severity":"MEDIUM"},"cvss3":{"baseScore":6.0,"severity":"MEDIUM"},"_meta":{"href":"https://vcrlocalhost/bdsa/1","links":[]}}'
+  recorded_at: Fri, 01 Jan 2021 00:00:00 GMT
+recorded_with: VCR 6.1.0
