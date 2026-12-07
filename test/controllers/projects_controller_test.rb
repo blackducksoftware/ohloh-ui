@@ -287,6 +287,17 @@ class ProjectsControllerTest < ActionController::TestCase
       assert_response :ok
     end
 
+    it 'renders long project names as abbreviations in the nutshell heading' do
+      project_name = 'test1-39923494-2855-4e8b-9a64-04a073403f1a'
+      project = create(:project, name: project_name)
+
+      get :show, params: { id: project.to_param }
+
+      assert_response :ok
+      assert_select 'h3 abbr[title=?]', project_name, count: 2
+      _(response.body).wont_include '&lt;abbr'
+    end
+
     it 'must strip tags from description' do
       project.update! description: "foo \n <link>"
 

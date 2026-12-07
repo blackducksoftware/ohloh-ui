@@ -85,7 +85,7 @@
       / In a Nutshell
       .gradient-card
         .card-content
-          %h3= t('.in_a_nutshell', name: truncate_project_name(@project.name, 40))
+          %h3= t('.in_a_nutshell_html', name: truncate_project_name(@project.name, 40))
           - if @analysis.present?
             %ul.nutshell-list
               %li
@@ -274,7 +274,7 @@
               %line{ x1: "12", y1: "20", x2: "12", y2: "10" }
               %line{ x1: "18", y1: "20", x2: "18", y2: "4" }
               %line{ x1: "6", y1: "20", x2: "6", y2: "16" }
-            %h3= t('.in_a_nutshell', name: truncate_project_name(@project.name, 40))
+            %h3= t('.in_a_nutshell_html', name: truncate_project_name(@project.name, 40))
           %svg.chevron{ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", 'stroke-width': "2" }
             %polyline{ points: "6 9 12 15 18 9" }
         .accordion-content{ style: "display: none;" }
