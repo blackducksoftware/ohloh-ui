@@ -16,9 +16,9 @@ class Api::V1::ProjectsControllerTest < ActionController::TestCase
   before do
     @account = create(:account)
     ENV['JWT_SECRET_API_KEY'] = Faker::Alphanumeric.alpha(number: 5)
-    @jwt = build_jwt(@account.login, 24)
+    @jwt = build_jwt(@account.login)
     @url = Faker::Internet.url
-    @admin_jwt = build_jwt(create(:admin).login, 24)
+    @admin_jwt = build_jwt(create(:admin).login)
   end
 
   describe 'create', type: :controller do

@@ -5,7 +5,7 @@ class Api::V1::JwtController < ApplicationController
   include JwtLoginLockout
 
   skip_before_action :verify_authenticity_token
-  before_action :get_params, only: :create
+  before_action :get_params
 
   def create
     account = Account.fetch_by_login_or_email(params[:username])
@@ -13,16 +13,6 @@ class Api::V1::JwtController < ApplicationController
     return render json: 'Not Authorized', status: :unauthorized if jwt_locked?(account)
 
     authenticate_and_respond(account)
-  end
-
-  def destroy
-    auth_header = request.headers['Authorization']
-    if auth_header&.start_with?('Bearer ')
-      jwt_token = auth_header.sub('Bearer ', '')
-      account = decode_jwt(jwt_token)
-      Rails.logger.info("User #{account.login} logged out successfully") unless account.is_a?(String)
-    end
-    render json: { message: 'Logout successful' }, status: :ok
   end
 
   private

@@ -486,7 +486,7 @@ Rails.application.routes.draw do
         post 'unsubscribe'
         post 'enlist'
       end
-      resource :jwt, only: %i[create destroy], controller: 'jwt'
+      resources :jwt, only: [:create]
       resources :projects, only: [:create] do
         member do
           get :similar, format: :json

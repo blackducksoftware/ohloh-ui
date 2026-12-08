@@ -123,21 +123,4 @@ class Api::V1::JwtControllerTest < ActionController::TestCase
     end
   end
 
-  describe 'destroy' do
-    it 'returns success for logout' do
-      jwt = build_jwt(@account.login)
-
-      @request.headers['Authorization'] = "Bearer #{jwt}"
-      delete :destroy
-      assert_response :ok
-      _(response.parsed_body['message']).must_equal 'Logout successful'
-    end
-
-    it 'returns success even with an unparseable token' do
-      @request.headers['Authorization'] = 'Bearer not-a-real-token'
-      delete :destroy
-      assert_response :ok
-      _(response.parsed_body['message']).must_equal 'Logout successful'
-    end
-  end
 end

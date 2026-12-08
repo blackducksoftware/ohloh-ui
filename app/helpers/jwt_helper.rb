@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
 module JwtHelper
-  DEFAULT_JWT_EXPIRY_HOURS = 1
 
-  def build_jwt(user, valid_for_hours = nil)
-    valid_for_hours ||= ENV['JWT_EXPIRY_HOURS'].presence&.to_f || DEFAULT_JWT_EXPIRY_HOURS
-    exp = Time.now.to_i + (valid_for_hours * 60 * 60)
+  def build_jwt(user)
+    exp = Time.now.to_i + ENV.fetch('JWT_EXPIRY_SECONDS', 3600).to_i
     payload = { exp: exp, user: user }
     JWT.encode(payload, ENV.fetch('JWT_SECRET_API_KEY', nil), 'HS256')
   end
