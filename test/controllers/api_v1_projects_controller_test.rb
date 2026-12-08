@@ -16,9 +16,9 @@ class Api::V1::ProjectsControllerTest < ActionController::TestCase
   before do
     @account = create(:account)
     ENV['JWT_SECRET_API_KEY'] = Faker::Alphanumeric.alpha(number: 5)
-    @jwt = build_jwt(@account.login, 24)
+    @jwt = build_jwt(@account.login)
     @url = Faker::Internet.url
-    @admin_jwt = build_jwt(create(:admin).login, 24)
+    @admin_jwt = build_jwt(create(:admin).login)
   end
 
   describe 'create', type: :controller do
@@ -56,6 +56,13 @@ class Api::V1::ProjectsControllerTest < ActionController::TestCase
       jwt = 'eyJhbGciOiJIUzI1.eyJleHBpcmF0aW9uIjoxNjMzMDI1NTcyLCJYWxleCJ9.whiDvp2KfeblCcMRnyskt7nehEcYKP5kEejkugIa0ko'
       post :create, params: { project: { JWT: jwt, url: @url } }, format: :json
       _(response).wont_be :successful?
+    end
+
+    it 'wont be successful when given an expired JWT' do
+      expired_jwt = JWT.encode({ exp: 1.hour.ago.to_i, user: create(:admin).login },
+                               ENV.fetch('JWT_SECRET_API_KEY', nil), 'HS256')
+      post :create, params: { JWT: expired_jwt, repo_url: @url }, format: :json
+      assert_response :unauthorized
     end
   end
 

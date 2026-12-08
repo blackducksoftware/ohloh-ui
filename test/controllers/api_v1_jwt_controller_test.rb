@@ -9,6 +9,7 @@ class Api::V1::JwtControllerTest < ActionController::TestCase
   before do
     @account = create(:account)
     ENV['JWT_SECRET_API_KEY'] = Faker::Alphanumeric.alpha(number: 5)
+    Rails.cache.clear
   end
 
   describe 'create' do
@@ -113,13 +114,11 @@ class Api::V1::JwtControllerTest < ActionController::TestCase
     end
 
     it 'returns same error for locked vs invalid password' do
-      # Lock the account
       @account.update!(jwt_locked_until: 30.minutes.from_now)
       post :create, params: { username: @account.login, password: @account.password }
       locked_response = response.body
       assert_response :unauthorized
 
-      # Unauthorized response should be generic
       assert_equal 'Not Authorized', locked_response
     end
   end

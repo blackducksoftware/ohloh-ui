@@ -13,7 +13,7 @@ class Api::V1::EnlistmentsControllerTest < ActionController::TestCase
     @project_id = @enlistment.project_id
     @account = create(:admin)
     ENV['JWT_SECRET_API_KEY'] = Faker::Alphanumeric.alpha(number: 5)
-    @jwt = build_jwt(@account.login, 24)
+    @jwt = build_jwt(@account.login)
     Enlistment.any_instance.stubs(:update_subscription).returns(true)
     Project.any_instance.stubs(:guess_forge).returns(@enlistment.project.forge_match)
     Enlistment.any_instance.stubs(:ensure_forge_and_job).returns(true)

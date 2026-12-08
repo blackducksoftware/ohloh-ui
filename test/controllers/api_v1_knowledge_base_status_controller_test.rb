@@ -9,7 +9,7 @@ class Api::V1::KnowledgeBaseStatusControllerTest < ActionController::TestCase
   before do
     @account = create(:admin)
     ENV['JWT_SECRET_API_KEY'] = Faker::Alphanumeric.alpha(number: 5)
-    @jwt = build_jwt(@account.login, 24)
+    @jwt = build_jwt(@account.login)
     @project = create(:project)
   end
 
