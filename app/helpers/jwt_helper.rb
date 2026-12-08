@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module JwtHelper
-
   def build_jwt(user)
     exp = Time.now.to_i + ENV.fetch('JWT_EXPIRY_SECONDS', 3600).to_i
     payload = { exp: exp, user: user }

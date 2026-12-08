@@ -122,5 +122,4 @@ class Api::V1::JwtControllerTest < ActionController::TestCase
       assert_equal 'Not Authorized', locked_response
     end
   end
-
 end
