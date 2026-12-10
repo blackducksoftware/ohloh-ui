@@ -6,7 +6,9 @@ require 'rake'
 class CleanupVulnerabilitiesTaskTest < ActiveSupport::TestCase
   setup do
     Rake::Task.define_task(:environment)
-    load Rails.root.join('lib/tasks/cleanup_vulnerabilities.rake') unless Rake::Task.task_defined?('cleanup_vulnerabilities')
+    unless Rake::Task.task_defined?('cleanup_vulnerabilities')
+      load Rails.root.join('lib/tasks/cleanup_vulnerabilities.rake')
+    end
     Rake::Task['cleanup_vulnerabilities'].reenable
   end
 
