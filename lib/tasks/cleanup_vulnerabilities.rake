@@ -8,7 +8,10 @@ task cleanup_vulnerabilities: :environment do
 
   stale_pss = ProjectSecuritySet.select('distinct project_security_sets.id')
                                 .joins('left join jobs on jobs.project_id = project_security_sets.project_id')
-                                .joins('left join projects on projects.best_project_security_set_id = project_security_sets.id')
+                                .joins(<<~SQL.squish)
+                                  LEFT JOIN projects
+                                    ON projects.best_project_security_set_id = project_security_sets.id
+                                SQL
                                 .where(projects: { best_project_security_set_id: nil })
                                 .where("(jobs.type = 'VulnerabilityJob' AND jobs.status IN (3,5)) OR jobs.type IS NULL")
 
@@ -20,7 +23,7 @@ task cleanup_vulnerabilities: :environment do
     begin
       conn.transaction do
         # delete only vulns exclusively linked to stale releases — before join table is wiped
-        conn.execute(<<~SQL)
+        conn.execute(<<~SQL.squish)
           DELETE FROM vulnerabilities
           WHERE id IN (
             SELECT DISTINCT rv.vulnerability_id
@@ -40,7 +43,7 @@ task cleanup_vulnerabilities: :environment do
           );
         SQL
 
-        conn.execute(<<~SQL)
+        conn.execute(<<~SQL.squish)
           DELETE FROM releases_vulnerabilities
           WHERE release_id IN (
             SELECT id FROM releases
@@ -48,12 +51,12 @@ task cleanup_vulnerabilities: :environment do
           );
         SQL
 
-        conn.execute(<<~SQL)
+        conn.execute(<<~SQL.squish)
           DELETE FROM releases
           WHERE project_security_set_id IN (#{ids_list});
         SQL
 
-        conn.execute(<<~SQL)
+        conn.execute(<<~SQL.squish)
           DELETE FROM project_security_sets
           WHERE id IN (#{ids_list});
         SQL
@@ -66,5 +69,5 @@ task cleanup_vulnerabilities: :environment do
     end
   end
 
-  raise "cleanup_vulnerabilities: #{failed_batches} of #{batch_num} batches failed" if failed_batches > 0
+  raise "cleanup_vulnerabilities: #{failed_batches} of #{batch_num} batches failed" if failed_batches.positive?
 end
