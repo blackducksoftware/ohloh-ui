@@ -265,6 +265,20 @@ class ApplicationControllerTest < ActionController::TestCase
         assert_redirected_to 'http://test.host/accounts'
       end
     end
+
+    describe '#set_no_cache_for_authenticated_response' do
+      it 'sets no-store headers for authenticated users' do
+        login_as create(:account)
+        get :head_ok
+        _(response.headers['Cache-Control'].to_s).must_include 'no-store'
+      end
+
+      it 'does not set no-store headers for anonymous users' do
+        login_as nil
+        get :head_ok
+        _(response.headers['Cache-Control'].to_s).wont_include 'no-store'
+      end
+    end
   end
   describe 'API credential helpers' do
     before do
@@ -497,6 +511,10 @@ class TestController < ApplicationController
   def redirect_to_saved_path_action
     redirect_to_saved_path
   end
+
+  def head_ok
+    head :ok
+  end
 end
 
 test_routes = proc do
@@ -510,5 +528,6 @@ test_routes = proc do
   get 'test/throws_fisbot_api_error' => 'test#throws_fisbot_api_error'
   get 'test/throws_missing_template' => 'test#throws_missing_template'
   get 'test/redirect_to_saved_path_action' => 'test#redirect_to_saved_path_action'
+  get 'test/head_ok' => 'test#head_ok'
 end
 Rails.application.routes.send(:eval_block, test_routes)
