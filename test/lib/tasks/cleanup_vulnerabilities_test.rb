@@ -1,0 +1,39 @@
+# frozen_string_literal: true
+
+require 'test_helper'
+require 'rake'
+
+class CleanupVulnerabilitiesTaskTest < ActiveSupport::TestCase
+  setup do
+    Rake::Task.define_task(:environment)
+    load Rails.root.join('lib/tasks/cleanup_vulnerabilities.rake') unless Rake::Task.task_defined?('cleanup_vulnerabilities')
+    Rake::Task['cleanup_vulnerabilities'].reenable
+  end
+
+  it 'keeps vulnerabilities still referenced by a release without a security set' do
+    project = create(:plain_project)
+    stale_set = create_stale_security_set(project)
+    stale_release = create(:release, project_security_set: stale_set)
+    null_set_release = create(:release, project_security_set: nil)
+    vulnerability = create(:vulnerability)
+    create(:releases_vulnerability, release: stale_release, vulnerability: vulnerability)
+    create(:releases_vulnerability, release: null_set_release, vulnerability: vulnerability)
+
+    run_cleanup
+
+    _(ProjectSecuritySet.exists?(stale_set.id)).must_equal false
+    _(Release.exists?(stale_release.id)).must_equal false
+    _(Release.exists?(null_set_release.id)).must_equal true
+    _(Vulnerability.exists?(vulnerability.id)).must_equal true
+  end
+
+  private
+
+  def create_stale_security_set(project)
+    ProjectSecuritySet.create!(project_id: project.id, uuid: SecureRandom.uuid)
+  end
+
+  def run_cleanup
+    Rake::Task['cleanup_vulnerabilities'].invoke
+  end
+end
