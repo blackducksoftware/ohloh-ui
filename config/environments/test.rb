@@ -57,8 +57,6 @@ Rails.application.configure do
   # Tell Active Support which deprecation messages to disallow.
   config.active_support.disallowed_deprecation_warnings = []
 
-  config.log_level = :error
-
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true
   config.paperclip_defaults = { storage: :filesystem }
