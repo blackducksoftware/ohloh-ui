@@ -1,6 +1,8 @@
 %h3= t('organizations.affiliated_committers.page_title')
 - if @affiliated_committers.empty?
-  %p= t('organizations.affiliated_committers.no_committers')
+  .committers-empty-state
+    %i.fa.fa-users.committers-empty-icon{ 'aria-hidden' => 'true' }
+    %p.committers-empty-text= t('organizations.affiliated_committers.no_committers')
 - else
   -# Mobile card view
   .affiliated-committers-mobile-view

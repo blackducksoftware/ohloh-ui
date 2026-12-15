@@ -87,24 +87,157 @@ pre
     select
       width: 133px
       height: 19px
-#stack_widgets_index_page
-  .badge_form
-    padding-bottom: 10px
-  .customized_stack_badge
-    input.title
-      color: #000
-      font-weight: bold
-    input[disabled],
-    input:disabled
-      background-color: #eee
-    label
-      padding-left: 0px
-      margin-top: 0px
-      margin-bottom: 4px
-    input[type=radio]
-      cursor: pointer
-      height: 18px
-      width: 18px
+// ── Stack widgets index page ──────────────────────────────────────────────────
+#stack-widgets-index
+  max-width: 1024px
+  margin: 0 auto
+  padding: 0 24px 32px
+
+  @media (max-width: 639px)
+    padding: 0 16px 24px
+
+  .settings-page-header
+    margin-top: 16px
+
+  .widget-card
+    margin-top: 0
+
+.stack-widget-body
+  flex-direction: row
+  align-items: flex-start
+  gap: 32px
+
+  @media (max-width: 767px)
+    flex-direction: column
+    gap: 20px
+
+.stack-widget-customizer
+  flex: 0 0 220px
+
+  @media (max-width: 767px)
+    flex: none
+    width: 100%
+
+.stack-widget-field
+  display: flex
+  flex-direction: column
+  gap: 6px
+  margin-bottom: 16px
+
+  &:last-child
+    margin-bottom: 0
+
+.stack-widget-text-input
+  width: 100%
+  padding: 8px 12px
+  border: 1px solid #e5e7eb
+  border-radius: 8px
+  font-size: 14px
+  color: #111827
+  background: #ffffff
+  transition: border-color 0.2s ease, box-shadow 0.2s ease
+  box-sizing: border-box
+  font-weight: 600
+
+  &:focus
+    outline: none
+    border-color: #7c3aed
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.08)
+
+  html.dark &
+    background: #0d1117
+    border-color: rgba(255, 255, 255, 0.12)
+    color: #f3f4f6
+
+    &:focus
+      border-color: #a78bfa
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1)
+
+.stack-widget-radios
+  display: flex
+  gap: 16px
+  align-items: center
+
+.stack-widget-width-options
+  display: flex
+  flex-direction: column
+  gap: 8px
+
+.stack-widget-radio-label
+  display: flex
+  align-items: center
+  gap: 6px
+  font-size: 13px
+  color: #374151
+  cursor: pointer
+  margin: 0
+  padding: 0
+  font-weight: 400
+
+  html.dark &
+    color: #d1d5db
+
+  input[type=radio]
+    cursor: pointer
+    accent-color: #7c3aed
+    width: 15px
+    height: 15px
+    flex-shrink: 0
+    margin: 0
+
+  input[type=text]
+    width: 44px
+    padding: 4px 6px
+    border: 1px solid #e5e7eb
+    border-radius: 6px
+    font-size: 13px
+    text-align: center
+    background: #ffffff
+    color: #111827
+
+    html.dark &
+      background: #0d1117
+      border-color: rgba(255, 255, 255, 0.12)
+      color: #f3f4f6
+
+    &:disabled
+      background: #f3f4f6
+      color: #9ca3af
+      cursor: not-allowed
+
+      html.dark &
+        background: rgba(255, 255, 255, 0.04)
+        color: #6b7280
+
+.stack-widget-unit
+  font-size: 12px
+  color: #6b7280
+
+  html.dark &
+    color: #9ca3af
+
+.stack-widget-preview-panel
+  flex: 1
+  min-width: 0
+
+  .widget-code-label
+    margin-bottom: 8px !important
+
+  .widget-preview-inner
+    display: inline-block
+
+.stack-widget-embed
+  padding: 20px 24px
+  border-top: 1px solid #f3f4f6
+
+  html.dark &
+    border-top-color: rgba(255, 255, 255, 0.08)
+
+  .widget-code-label
+    margin-bottom: 4px !important
+
+  .widget-code-desc
+    margin-bottom: 10px !important
 
 // ── Account widgets index page ─────────────────────────────────────────────────
 #account-widgets-index

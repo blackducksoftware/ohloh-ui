@@ -10,7 +10,7 @@
         %i.fa.fa-clone
       %h2.settings-page-h2
         - if editable
-          %span.rest_in_place{ attribute: 'title', col: 20, max_length: 20, rows: 1 }= @stack.title
+          %span.rest_in_place{ url: stack_path(@stack), object: 'stack', attribute: 'title', col: 20, max_length: 20, rows: 1 }= @stack.title
           - stack_edit_in_place
         - else
           = @stack.title
@@ -21,7 +21,7 @@
           = ' ' + t('.remove')
     %p.settings-page-description
       - if editable
-        %span.rest_in_place{ attribute: 'description', col: 35, max_length: 120, rows: 3 }
+        %span.rest_in_place{ url: stack_path(@stack), object: 'stack', attribute: 'description', col: 35, max_length: 120, rows: 3 }
           = @stack.description.present? ? @stack.description : t('.stack_desc', name: @stack.name)
         - stack_edit_in_place
       - else
