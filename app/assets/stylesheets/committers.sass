@@ -25,6 +25,35 @@
     margin-left: auto
     min-width: 0
 
+// Committer index — empty state
+.committers-empty-state
+  text-align: center
+  padding: 48px 16px
+  background-color: #fafafa
+  border-radius: 12px
+  border: 2px dashed #e5e7eb
+
+  html.dark &
+    background-color: #151b23
+    border-color: rgba(255, 255, 255, 0.08)
+
+.committers-empty-icon
+  font-size: 48px
+  color: #d1d5db
+  margin-bottom: 16px
+  display: block
+
+  html.dark &
+    color: rgba(167, 139, 250, 0.3)
+
+.committers-empty-text
+  font-size: 16px
+  color: #6b7280
+  margin: 0
+
+  html.dark &
+    color: #9ca3af
+
 // Committer show page — placeholder avatar (no real avatar for unclaimed committers)
 #account_icon.committer-icon-placeholder
   display: flex

@@ -27,7 +27,9 @@
     = link_to t('.see_all_committers'), committers_path, class: 'btn btn-info btn-small'
     .clearfix
   - else
-    %p= t('.no_committer')
+    .committers-empty-state
+      %i.fa.fa-users.committers-empty-icon{ 'aria-hidden' => 'true' }
+      %p.committers-empty-text= t('.no_committer')
 
   - if @unclaimed_people_count > @unclaimed_people.size
     - remaining = @unclaimed_people_count - @unclaimed_people.size

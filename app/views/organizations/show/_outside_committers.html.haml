@@ -1,6 +1,8 @@
 %h3= t('organizations.outside_committers.title')
 - if @outside_committers.empty?
-  %p= t('organizations.outside_committers.no_committers')
+  .committers-empty-state
+    %i.fa.fa-users.committers-empty-icon{ 'aria-hidden' => 'true' }
+    %p.committers-empty-text= t('organizations.outside_committers.no_committers')
 - else
   -# Preload all projects to avoid N+1 queries
   - project_ids = @outside_committers.flat_map { |account| Array(account.projs) }.compact.uniq

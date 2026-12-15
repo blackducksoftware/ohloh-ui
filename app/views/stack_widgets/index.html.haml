@@ -5,9 +5,12 @@
     = @account.name
   = @account.name
 
-.project_content_title.margin_bottom_10
-  %h2= t('.title')
-  %p= t('.embed')
+#stack-widgets-index
+  .settings-page-header
+    .settings-page-header-row
+      .settings-page-icon
+        %i.fa.fa-code
+      %h2.settings-page-h2= t('.title')
+    %p.settings-page-description= t('.embed')
 
-.clearfix.margin_left_15
   = render partial: 'widget', locals: { widget: @widget }

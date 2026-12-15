@@ -241,75 +241,21 @@ body:has(.project-show-redesign)
         margin: 0
 
   // ============================================================================
-  // Desktop: 3-column grid
+  // Responsive 3-column grid (1-col mobile → 2-col tablet → 3-col desktop)
   // ============================================================================
   .three-col-grid
-    display: none
-
-    @media (min-width: 1024px)
-      display: grid
-      grid-template-columns: repeat(3, 1fr)
-      gap: 24px
-      margin-bottom: 32px
-
-  // ============================================================================
-  // Mobile: Accordion cards
-  // ============================================================================
-  .mobile-accordion
-    display: flex
-    flex-direction: column
+    display: grid
+    grid-template-columns: 1fr
     gap: 16px
     margin-bottom: 32px
 
+    @media (min-width: 768px)
+      grid-template-columns: repeat(2, 1fr)
+      gap: 20px
+
     @media (min-width: 1024px)
-      display: none
-
-    .accordion-card
-      .accordion-header
-        width: 100%
-        display: flex
-        align-items: center
-        justify-content: space-between
-        padding: 14px 16px
-        background: none
-        border: none
-        cursor: pointer
-        text-align: left
-
-        @media (min-width: 640px)
-          padding: 20px
-
-        .header-left
-          display: flex
-          align-items: center
-          gap: 12px
-
-          svg
-            width: 20px
-            height: 20px
-            color: $purple-primary
-
-          h3
-            font-size: 16px !important
-            font-weight: 600 !important
-            color: $gray-900 !important
-            margin: 0 !important
-
-        .chevron
-          width: 20px
-          height: 20px
-          color: $gray-600
-          transition: transform 0.2s
-
-          &.expanded
-            transform: rotate(180deg)
-
-      .accordion-content
-        padding: 0 20px 20px
-        display: none
-
-        &.expanded
-          display: block
+      grid-template-columns: repeat(3, 1fr)
+      gap: 24px
 
   // ============================================================================
   // Tags
@@ -563,10 +509,6 @@ body:has(.project-show-redesign)
           font-size: 14px !important
           font-weight: 600 !important
           color: $purple-primary !important
-
-    .mobile-accordion .accordion-card .accordion-header .header-left h3
-      font-size: 16px !important
-      font-weight: 600 !important
 
     // Languages section override
     .languages-content .language-legend .language-item
@@ -1182,19 +1124,6 @@ html.dark
             &:hover
               color: #ffff !important
               background: #6d35a0
-
-    .mobile-accordion
-      .accordion-card
-        .accordion-header
-          .header-left
-            svg
-              color: #ffff
-
-            h3
-              color: #f8fafc !important
-
-          .chevron
-            color: #94a3b8
 
     #project_tags,
     #project_tags_mobile
