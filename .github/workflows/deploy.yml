@@ -174,12 +174,10 @@ jobs:
           docker push --quiet "${{ secrets.GAR_IMAGE_BASE }}/offline:offline" >/dev/null
 
       - name: SCA scan (BlackDuck Detect)
-        if: ${{ github.ref_name == 'main' && !inputs.chart_version }}
+        if: ${{ github.ref_name == 'staging' && !inputs.chart_version }}
         working-directory: ohloh-ui
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/synopsys-detect-9.10.1.jar" https://repo.blackduck.com/bds-integrations-release/com/synopsys/integration/synopsys-detect/9.10.1/synopsys-detect-9.10.1.jar
-          echo "221fc96a6db0369484a55eac921deb41c779d4426dc98d499f4b6b8a99d99a43  $RUNNER_TEMP/synopsys-detect-9.10.1.jar" | sha256sum -c -
-          (java -jar "$RUNNER_TEMP/synopsys-detect-9.10.1.jar" \
+          (curl -s -L https://detect.synopsys.com/detect9.sh | bash -s -- \
             --blackduck.url=${{ secrets.BLACKDUCK_URL }} \
             --blackduck.api.token=${{ secrets.BLACKDUCK_TOKEN }} \
             --detect.project.name=${{ secrets.BLACKDUCK_PROJECT_NAME }} \
