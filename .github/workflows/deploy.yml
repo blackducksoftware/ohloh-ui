@@ -174,7 +174,7 @@ jobs:
           docker push --quiet "${{ secrets.GAR_IMAGE_BASE }}/offline:offline" >/dev/null
 
       - name: SCA scan (BlackDuck Detect)
-        if: ${{ github.ref_name == 'hot-fix-deploy' && !inputs.chart_version }}
+        if: ${{ github.ref_name == 'main' && !inputs.chart_version }}
         working-directory: ohloh-ui
         run: |
           (curl -s -L https://detect.synopsys.com/detect9.sh | bash -s -- \
