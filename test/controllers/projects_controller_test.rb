@@ -294,7 +294,7 @@ class ProjectsControllerTest < ActionController::TestCase
       get :show, params: { id: project.to_param }
 
       assert_response :ok
-      assert_select 'h3 abbr[title=?]', project_name, count: 2
+      assert_select 'h2 abbr[title=?]', project_name, count: 1
       _(response.body).wont_include '&lt;abbr'
     end
 
@@ -303,7 +303,7 @@ class ProjectsControllerTest < ActionController::TestCase
 
       get :show, params: { id: project.vanity_url }
 
-      _(assert_select('p')[1].text).must_equal "foo \n "
+      _(assert_select('p')[0].text).must_equal "foo \n "
     end
 
     it 'show accepts being called via api' do

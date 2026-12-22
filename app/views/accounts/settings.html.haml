@@ -16,7 +16,7 @@
       .settings-icon-wrapper.gradient-purple
         %i.fa.fa-user
       .settings-text
-        %h4= t('.account_basics')
+        %h3= t('.account_basics')
         %span.settings_description= t('.account_basics_settings')
 
     - if my_account?(@account)
@@ -24,19 +24,19 @@
         .settings-icon-wrapper.gradient-red
           %i.fa.fa-lock
         .settings-text
-          %h4= t('.password')
+          %h3= t('.password')
           %span.settings_description= t('.change_passwords')
 
     %a.settings_module{ href: account_api_keys_path(@account) }
       .settings-icon-wrapper.gradient-blue
         %i.fa.fa-key
       .settings-text
-        %h4= t('.api_keys')
+        %h3= t('.api_keys')
         %span.settings_description= t('.api_key_settings')
 
     %a.settings_module{ href: edit_account_privacy_account_path }
       .settings-icon-wrapper.gradient-green
         %i.fa.fa-shield
       .settings-text
-        %h4= t('.privacy')
+        %h3= t('.privacy')
         %span.settings_description= t('.email_settings')

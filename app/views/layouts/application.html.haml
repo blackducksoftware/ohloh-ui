@@ -46,7 +46,7 @@
   %body{ zoom: 1 }
     = yield :session_projects_banner
     %header= render partial: 'layouts/partials/header'
-    .container#page
+    %main.container#page
       = render partial: 'layouts/partials/page', locals: { responsive_layout: true }
       %footer= render partial: 'layouts/partials/footer'
     = render partial: 'cookies/consent_banner' unless cookies[:cookie_consented]

@@ -59,6 +59,7 @@ class Api::V1::EnlistmentsController < ApplicationController
   end
 
   def delete_all_subscriptions(code_location_id)
-    Enlistment.connection.execute("DELETE FROM fis.subscriptions WHERE code_location_id =#{code_location_id};")
+    quoted_id = Enlistment.connection.quote(code_location_id.to_i)
+    Enlistment.connection.execute("DELETE FROM fis.subscriptions WHERE code_location_id = #{quoted_id};")
   end
 end

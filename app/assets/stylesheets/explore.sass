@@ -78,9 +78,6 @@ $shadow-dark-hover: 0 3px 6px rgba(0, 0, 0, 0.32), 0 3px 6px rgba(0, 0, 0, 0.46)
 .explore-sidebar
   display: block
 
-  @media (max-width: 1024px)
-    display: none
-
 .sidebar-container
   display: flex
   flex-direction: column
@@ -508,50 +505,6 @@ $shadow-dark-hover: 0 3px 6px rgba(0, 0, 0, 0.32), 0 3px 6px rgba(0, 0, 0, 0.46)
   @media (max-width: 640px)
     display: none
 
-// Mobile Discover More
-.discover-more-mobile
-  display: none
-  margin-bottom: 24px
-
-  @media (max-width: 1024px)
-    display: block
-
-.discover-toggle
-  width: 100%
-  display: flex
-  justify-content: space-between
-  align-items: center
-  padding: 12px 16px
-  background: linear-gradient(to right, $primary-purple, $primary-yellow)
-  color: $bg-white
-  border: none
-  border-radius: 8px
-  cursor: pointer
-  box-shadow: $shadow-light
-  transition: all 0.2s ease
-
-  html.dark &
-    background: linear-gradient(to right, $primary-yellow, $primary-purple)
-    color: $bg-dark
-    box-shadow: $shadow-dark
-
-  &:hover
-    box-shadow: $shadow-medium
-
-    html.dark &
-      box-shadow: $shadow-dark-hover
-
-.discover-title
-  font-size: 18px
-  font-weight: 700
-
-.discover-content
-  margin-top: 16px
-  display: none
-
-  &.show
-    display: block
-
 // Hot Projects Section
 .hot-projects-section
   margin-bottom: 32px
@@ -923,7 +876,7 @@ $shadow-dark-hover: 0 3px 6px rgba(0, 0, 0, 0.32), 0 3px 6px rgba(0, 0, 0, 0.46)
 
 .pai-link
   color: $primary-purple
-  text-decoration: none
+  text-decoration: underline
 
   html.dark &
     color: $primary-yellow

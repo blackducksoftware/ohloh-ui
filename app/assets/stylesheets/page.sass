@@ -167,17 +167,9 @@ header
     .navbar-container
       padding: 0 16px
       gap: 12px
-    .logo-and-brand
-      gap: 6px
     .logo-div
       .logo_img
         height: 28px
-    .company-div
-      .navbar_large_text
-        font-size: 16px
-    .separator-div
-      display: block
-      height: 24px
     .actions-div
       gap: 8px
     .theme-toggle-btn
@@ -205,14 +197,6 @@ header
     .logo-div
       .logo_img
         height: 32px
-    .company-div
-      .navbar_large_text
-        font-size: 32px
-    .separator-div
-      display: block
-      height: 26px
-    .logo-and-brand
-      gap: 10px
   .mobile-menu
     .mobile-menu-content
       padding: 0 24px
@@ -229,16 +213,9 @@ header
     .navbar-container
       padding: 0 32px
       min-height: 72px
-    .logo-and-brand
-      gap: 12px
     .logo-div
       .logo_img
         height: 32px !important
-    .company-div
-      .navbar_large_text
-        font-size: 20px
-    .separator-div
-      height: 28px
     .actions-div
       gap: 16px
     .nav-menu
@@ -268,10 +245,7 @@ header
       min-height: 80px
     .logo-div
       .logo_img
-        height: 48px
-    .company-div
-      .navbar_large_text
-        font-size: 24px
+        height: 40px
     .nav-menu
       .new_main_menu
         gap: 28px !important
@@ -292,10 +266,7 @@ header
       min-height: 88px
     .logo-div
       .logo_img
-        height: 32px
-    .company-div
-      .navbar_large_text
-        font-size: 30px
+        height: 36px
     .nav-menu
       .new_main_menu
         gap: 36px !important
@@ -386,31 +357,6 @@ header
       width: auto
       display: block
       object-fit: contain
-  .company-div
-    color: white !important
-    display: flex
-    align-items: center
-    min-width: 0
-    .navbar_small_text
-      font-size: 10px !important
-    .navbar_large_text
-      color: white !important
-      font-weight: 700
-      line-height: 1.25
-      letter-spacing: 0
-      white-space: nowrap
-    a
-      color: white !important
-      text-decoration: none
-      &:hover
-        color: #d1d5db !important
-        transition: color 0.3s ease
-  .separator-div
-    background-color: rgba(255, 255, 255, 0.2)
-    width: 1px
-    height: 20px
-    margin: 0
-    display: none
   .nav-menu
     display: none
     position: absolute
@@ -1079,6 +1025,9 @@ header
   .flash-alert-content
     color: #3d1c5a
 
+    a
+      text-decoration: underline
+
     html.dark &
       color: #e9d5ff
 
@@ -1603,3 +1552,20 @@ ul.new_main_menu li.menu_item a
   .navbar ul.new_main_menu li.menu_item a,
   ul.new_main_menu li.menu_item a
     font-size: 16px !important
+
+.settings-page-h2
+  a
+    text-decoration: underline
+
+.settings-page-description
+  a
+    text-decoration: underline
+
+a.meta
+  text-decoration: underline
+
+.project_content_title h2.pull-left a
+  text-decoration: underline
+
+.inside p a
+  text-decoration: underline

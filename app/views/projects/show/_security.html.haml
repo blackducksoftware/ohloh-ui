@@ -7,7 +7,7 @@
       / Vulnerabilities per Version Card
       .gradient-card
         .card-content
-          %h4.card-subtitle
+          %h3.card-subtitle
             = link_to t('.vulnerabilities_per_version.title', default: 'Vulnerabilities per Version'), security_project_path(@project), class: 'security-link'
             %span.subtitle-detail= t('.vulnerabilities_per_version.title_detail', default: '(Most recent versions)')
           - if @project.best_project_security_set.try(:most_recent_vulnerabilities?)
@@ -19,7 +19,7 @@
       / Vulnerability Report Card
       .gradient-card
         .card-content
-          %h4.card-subtitle
+          %h3.card-subtitle
             = link_to t('.vulnerability_report.title', default: 'Vulnerability Report'), security_project_path(@project), class: 'security-link'
 
           - pvr = @project.project_vulnerability_report
@@ -55,7 +55,7 @@
       / Did You Know Card
       .did-you-know-card
         .card-content
-          %h4.did-you-know-title
+          %h3.did-you-know-title
             %svg{ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", 'stroke-width': "2" }
               %circle{ cx: "12", cy: "12", r: "10" }
               %path{ d: "M12 16v-4" }
@@ -73,7 +73,7 @@
     %h2.section-title= t('.title_nvd', default: 'This Project has No vulnerabilities Reported Against it')
     .did-you-know-card.single
       .card-content
-        %h4.did-you-know-title
+        %h3.did-you-know-title
           %svg{ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", 'stroke-width': "2" }
             %circle{ cx: "12", cy: "12", r: "10" }
             %path{ d: "M12 16v-4" }

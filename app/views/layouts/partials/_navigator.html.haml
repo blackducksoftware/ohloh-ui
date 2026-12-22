@@ -8,10 +8,10 @@
         - if header_url
           = link_to header_url do
             %i{ class: "icon #{header_class}" }
-            %h4{ class: [('selected' if header_class == page_context[:select_footer_nav]), 'linked'] }= header_name
+            %h3{ class: [('selected' if header_class == page_context[:select_footer_nav]), 'linked'] }= header_name
         - else
           %i{ class: "icon #{header_class}" }
-          %h4{ class: ('selected' if header_class == page_context[:select_footer_nav]) }= header_name
+          %h3{ class: ('selected' if header_class == page_context[:select_footer_nav]) }= header_name
       
       - if header_type.eql?('select')
         = select(:language, :url, options_for_select(links), {}, id: 'nav-select', class: 'chzn-select')

@@ -24,7 +24,7 @@ gem 'kt-paperclip', '= 7.3.0'
 gem 'listen', '= 3.10.1'
 gem 'mini_magick', '= 5.4.0'
 gem 'mini_racer', '= 0.21.1'
-gem 'nokogiri', '= 1.18.10'
+gem 'nokogiri', '~> 1.19'
 gem 'open4', '= 1.3.4'
 gem 'pg', '= 1.7.0'
 gem 'puma', '= 8.1.3'
@@ -58,11 +58,14 @@ group :development do
 end
 
 group :test do
+  gem 'axe-core-capybara', '~> 4.10'
+  gem 'capybara', '~> 3.40'
   gem 'haml_lint', '= 0.78.0'
   gem 'minitest-rails', '= 6.1.1'
   # gem 'minitest-spec-rails', '~> 6.0'
   gem 'mocha', '= 3.1.0'
   gem 'rails-controller-testing', '= 1.0.5'
+  gem 'selenium-webdriver', '~> 4.27'
   gem 'simplecov', '= 0.22.0'
   gem 'simplecov-rcov', '= 0.3.7'
   gem 'timecop', '= 0.9.11'

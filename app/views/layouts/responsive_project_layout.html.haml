@@ -20,7 +20,7 @@
     = yield :session_projects_banner
     .container-fluid#project_container
       %header= render partial: 'layouts/partials/header'
-      = render partial: 'layouts/partials/page', locals: { responsive_layout: true }
+      %main= render partial: 'layouts/partials/page', locals: { responsive_layout: true }
     %footer= render partial: 'layouts/partials/footer'
     = render 'cookies/consent_banner' unless cookies[:cookie_consented]
     = render partial: 'layouts/partials/js_scripts'

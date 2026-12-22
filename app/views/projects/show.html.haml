@@ -45,7 +45,7 @@
       / Project Summary
       .gradient-card
         .card-content
-          %h3= t('.project_summary')
+          %h2= t('.project_summary')
           - if @project.description.present?
             = simple_format(@project.description.strip_tags)
           - else
@@ -57,7 +57,7 @@
             = render partial: 'projects/show/is_a_duplicate', locals: { project: @project }
 
           %section#project_tags
-            %h4
+            %h3
               %svg{ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", 'stroke-width': "2", style: "width: 1rem; height: 1rem; display: inline-block; vertical-align: text-top;" }
                 %path{ d: "M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" }
                 %line{ x1: "7", y1: "7", x2: "7.01", y2: "7" }
@@ -75,7 +75,7 @@
 
           - if @project.project_badges.active.any?
             %section#project_badges
-              %h4
+              %h3
                 %svg{ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", 'stroke-width': "2", style: "width: 1rem; height: 1rem; display: inline-block; vertical-align: text-top;" }
                   %path{ d: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" }
                 = link_to t('projects.settings.badges'), project_project_badges_path(@project)
@@ -85,7 +85,7 @@
       / In a Nutshell
       .gradient-card
         .card-content
-          %h3= t('.in_a_nutshell_html', name: truncate_project_name(@project.name, 40))
+          %h2= t('.in_a_nutshell_html', name: truncate_project_name(@project.name, 40))
           - if @analysis.present?
             %ul.nutshell-list
               %li
@@ -164,7 +164,7 @@
       / Quick Reference
       .gradient-card
         .card-content
-          %h3= t('.quick_reference.quick_reference')
+          %h2= t('.quick_reference.quick_reference')
           %ul.quick-ref-list
             - if @project.organization
               %li

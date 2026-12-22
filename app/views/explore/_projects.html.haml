@@ -15,15 +15,6 @@
           / Search Bar with Filters (uses search-dingus styles)
           = render 'shared/global_search', placeholder: t('.search_placeholder', default: 'Search projects...')
 
-    / Mobile - Discover More Collapsible
-    .discover-more-mobile
-      %button.discover-toggle{ type: 'button', data: { toggle: 'collapse' } }
-        %span.discover-title= t('.discover_more', default: 'Discover More')
-        %span.chevron ▼
-
-      .discover-content.collapse
-        = render 'projects_sidebar'
-
   / Sidebar + Main Content Grid
   .explore-main-container
     / Left Sidebar - Desktop Only
@@ -31,7 +22,7 @@
       = render 'projects_sidebar'
 
     / Main Content Area
-    %main.explore-content
+    .explore-content
       / Hot Projects Section
       .hot-projects-section
         = render 'hot_projects'

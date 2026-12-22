@@ -4,7 +4,7 @@
 .org-summary-container
   .org-summary-grid
     .org-summary-box
-      %h4= t('.title')
+      %h2= t('.title')
       #org_summary
         - if @organization.description.blank?
           = t('.no_desc')

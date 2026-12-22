@@ -82,9 +82,10 @@ class CreateScanProjectInUi
   end
 
   def code_location_ids(url)
-    @code_location_ids = ApplicationRecord.connection
-                                          .execute("select c.id from code_locations c inner join repositories r
-                           on r.id = c.repository_id where r.url like '%#{url}%'").values.flatten
+    sql = ApplicationRecord.send(:sanitize_sql_array,
+                                 ["select c.id from code_locations c inner join repositories r
+                           on r.id = c.repository_id where r.url like ?", "%#{url}%"])
+    @code_location_ids = ApplicationRecord.connection.execute(sql).values.flatten
   end
 
   def project_params(row)
@@ -93,8 +94,9 @@ class CreateScanProjectInUi
   end
 
   def git_branch(url)
-    out, _err, _status = Open3.capture3("git ls-remote --symref #{url} HEAD | head -1 | awk '{print $2}'")
-    out.strip.sub('refs/heads/', '')
+    out, _err, _status = Open3.capture3('git', 'ls-remote', '--symref', url, 'HEAD')
+    first_line = out.lines.first.to_s
+    first_line.split[1].to_s.sub('refs/heads/', '')
   end
 
   def create_enlistment(row, project_id)

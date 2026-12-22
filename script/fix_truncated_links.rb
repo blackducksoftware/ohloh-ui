@@ -31,8 +31,7 @@ class FixTruncatedLinks
   end
 
   def enable_sync_to_kb(project_id)
-    ActiveRecord::Base.connection
-                      .execute("UPDATE knowledge_base_statuses SET in_sync=false WHERE project_id = #{project_id};")
+    KnowledgeBaseStatus.where(project_id: project_id).update_all(in_sync: false)
   end
 
   def log_details(old_url, link)

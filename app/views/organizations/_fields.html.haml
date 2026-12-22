@@ -6,7 +6,7 @@
       .edit-section-header
         .edit-section-icon
           %i.fa.fa-building
-        %h3.edit-section-title= t('.name')
+        %h2.edit-section-title= t('.name')
       .edit-field-group
         = f.label :name, t('.name'), class: 'edit-field-label'
         .edit-field-input-wrapper
@@ -18,7 +18,7 @@
       .edit-section-header
         .edit-section-icon
           %i.fa.fa-link
-        %h3.edit-section-title= t('.url')
+        %h2.edit-section-title= t('.url')
       .edit-field-group
         = f.label :vanity_url, t('.url'), class: 'edit-field-label'
         .edit-url-field-wrapper
@@ -35,7 +35,7 @@
       .edit-section-header
         .edit-section-icon
           %i.fa.fa-sitemap
-        %h3.edit-section-title= t('.type')
+        %h2.edit-section-title= t('.type')
       .edit-field-group
         = f.label :org_type, t('.type'), class: 'edit-field-label'
         .org-type-radio-group
@@ -52,7 +52,7 @@
       .edit-section-header
         .edit-section-icon
           %i.fa.fa-align-left
-        %h3.edit-section-title= t('.description')
+        %h2.edit-section-title= t('.description')
       .edit-field-group
         = f.label :description, t('.description'), class: 'edit-field-label'
         = f.text_area(:description, max_length: 800, class: 'edit-field-textarea', rows: '8', placeholder: t('.description'))
@@ -62,7 +62,7 @@
       .edit-section-header
         .edit-section-icon
           %i.fa.fa-globe
-        %h3.edit-section-title= t('.home')
+        %h2.edit-section-title= t('.home')
       .edit-field-group
         = f.label :homepage_url, t('.home'), class: 'edit-field-label'
         .edit-field-input-wrapper

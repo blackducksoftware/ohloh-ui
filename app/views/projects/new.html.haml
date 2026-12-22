@@ -1,15 +1,15 @@
 - content_for(:html_title) { t('.page_title') }
 - page_context[:select_top_menu_nav] = 'select_projects'
 
-- if ApiAccess.available?
-  #project-new-page
-    .settings-page-header
-      .settings-page-header-row
-        .settings-page-icon
-          %i.fa.fa-plus-circle
-        %h2.settings-page-h2
-          = t('.call_to_action')
+#project-new-page
+  .settings-page-header
+    .settings-page-header-row
+      .settings-page-icon
+        %i.fa.fa-plus-circle
+      %h1.settings-page-h2
+        = t('.call_to_action')
 
+  - if ApiAccess.available?
     .project-new-form-layout
       .oh-card
         = form_tag check_forge_projects_path, class: 'styled new_project' do
@@ -32,6 +32,6 @@
 
             .enl-form-actions.margin_top_10
               %input.edit-save-btn{ type: 'submit', value: t('.next') }
-- else
-  .padding_one_top
-  = render 'shared/api_outage'
+  - else
+    .padding_one_top
+    = render 'shared/api_outage'

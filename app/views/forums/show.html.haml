@@ -6,7 +6,7 @@
     .settings-page-header-row
       .settings-page-icon
         %i.fa.fa-comments
-      %h2.settings-page-h2= @forum.name
+      %h1.settings-page-h2= @forum.name
       = link_to new_forum_topic_path(@forum), class: 'forum-btn forum-btn-primary forum-btn-sm' do
         %i.fa.fa-plus
         = t('.add_new_topic')

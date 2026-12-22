@@ -2,10 +2,10 @@
   / Search Projects Section
   .sidebar-card.search-card
     .card-header
-      %h3.card-title= t('.search_projects', default: 'Search Projects')
+      %h2.card-title= t('.search_projects', default: 'Search Projects')
 
     .card-body
-      %form.sidebar-search-form{ action: projects_path, role: 'search' }
+      %form.sidebar-search-form{ action: projects_path, role: 'search', 'aria-label': t('.search_projects', default: 'Search Projects') }
         .search-input-wrapper
           = text_field_tag :query, params[:query], placeholder: t('.enter_search_string', default: 'Enter search string'), class: 'sidebar-search-input', 'aria-label' => t('.search_projects', default: 'Search Projects')
           %button.search-icon-btn{ type: 'submit', 'aria-label' => t('.search_projects', default: 'Search Projects') }
@@ -14,7 +14,7 @@
   / Explore Tags Section
   .sidebar-card.tags-card
     %button.card-header.collapsible{ type: 'button', data: { toggle: 'tags' } }
-      %h3.card-title= t('.explore_tags', default: 'Explore Tags')
+      %h2.card-title= t('.explore_tags', default: 'Explore Tags')
 
     .card-body.tags-body
       / Tag Cloud
@@ -35,7 +35,7 @@
   / Compare Section
   .sidebar-card.compare-card
     %button.card-header.collapsible{ type: 'button', data: { toggle: 'compare' } }
-      %h3.card-title= t('.compare', default: 'Compare:')
+      %h2.card-title= t('.compare', default: 'Compare:')
 
     .card-body.compare-body
       %form.compare-form{ action: '/p/_compare', method: :get }
@@ -49,7 +49,7 @@
   / Similar Projects Section
   .sidebar-card.similar-card
     %button.card-header.collapsible{ type: 'button', data: { toggle: 'similar' } }
-      %h3.card-title= t('.similar_projects_to', default: 'Similar Projects to:')
+      %h2.card-title= t('.similar_projects_to', default: 'Similar Projects to:')
 
     .card-body.similar-body
       %form.similar-form.autocomplete-submit{ rel: 'similar_project_jump' }
@@ -62,7 +62,7 @@
   / Add a Project Section
   .sidebar-card.add-project-card
     .card-header
-      %h3.card-title= t('.add_a_project', default: 'Add a Project:')
+      %h2.card-title= t('.add_a_project', default: 'Add a Project:')
 
     .card-body
       %p.add-project-text

@@ -2,7 +2,7 @@
 / Usage: = render 'shared/global_search', placeholder: 'Search projects...'
 - search_placeholder = local_assigns.fetch(:placeholder, t('shared.global_search.placeholder'))
 
-%form.header-search-form{ action: projects_path, method: :get, role: 'search' }
+%form.header-search-form{ action: projects_path, method: :get, role: 'search', 'aria-label': t('shared.global_search.search') }
   .btn-group.ux-dropdown.header-search-dropdown
     %button.search-filter-btn.dropdown-toggle{ type: 'button', 'data-toggle' => 'dropdown' }
       %span.selection{ val: 'p' }= t('shared.global_search.projects')

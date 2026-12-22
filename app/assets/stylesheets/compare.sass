@@ -362,10 +362,10 @@ html.dark
     &:hover
       color: #dc2626
 
-.mobile-accordion
+.mobile-sections
   padding: 0
 
-.accordion-section
+.metric-section
   background: white
   border: 1px solid #e5e7eb
   border-radius: 12px
@@ -376,43 +376,17 @@ html.dark
     background: #151b23
     border-color: rgba(255, 255, 255, 0.1)
 
-.accordion-header
-  width: 100%
-  display: flex
-  justify-content: space-between
-  align-items: center
+.section-heading
   padding: 16px
-  background: transparent
-  border: none
   font-size: 16px
   font-weight: 600
   color: #1a202c
-  cursor: pointer
-  transition: background 0.2s ease
+  margin: 0
+  border-bottom: 1px solid #e5e7eb
 
   html.dark &
     color: #e2e8f0
-
-  &:hover
-    background: rgba(255, 185, 26, 0.05)
-
-  i
-    transition: transform 0.3s ease
-    color: #5A2A82
-
-    html.dark &
-      color: #5A2A82
-
-.accordion-section.active
-  background: white !important
-
-  html.dark &
-    background: #151b23 !important
-
-.accordion-content
-  max-height: 0
-  overflow: hidden
-  transition: max-height 0.3s ease
+    border-bottom-color: rgba(255, 255, 255, 0.1)
 
 .metric-row
   padding: 16px

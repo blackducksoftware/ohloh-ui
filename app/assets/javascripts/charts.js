@@ -132,6 +132,9 @@ var Charts = {
     }
 
     var chart = data.highstock ? new Highcharts.StockChart(data) : new Highcharts.Chart(data);
+    if (chart.rangeSelector && chart.rangeSelector.dropdown) {
+      chart.rangeSelector.dropdown.setAttribute('aria-label', 'Zoom level');
+    }
     Charts.charts.push({
       chart: chart,
       data: data,

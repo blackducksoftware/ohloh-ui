@@ -146,8 +146,9 @@ class KnowledgeBaseStatus < ApplicationRecord
   def get_repository_id(code_location_id)
     return unless code_location_id
 
+    quoted_id = ApplicationRecord.connection.quote(code_location_id.to_i)
     ApplicationRecord.connection
-                     .execute("select repository_id from code_locations where id= #{code_location_id}")
+                     .execute("select repository_id from code_locations where id = #{quoted_id}")
                      .values[0].try(:first).to_i
   end
 
