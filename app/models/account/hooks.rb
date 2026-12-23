@@ -26,7 +26,7 @@ class Account::Hooks
   end
 
   def after_update(account)
-    destroy_spammer_dependencies(account) if account.access.spam?
+    destroy_spammer_dependencies(account) if account.access.spam? && !account.anonymous?
     return unless account.saved_change_to_organization_id?
 
     schedule_organization_analysis(account.organization_id_before_last_save)
