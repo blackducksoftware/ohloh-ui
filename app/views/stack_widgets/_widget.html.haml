@@ -2,42 +2,47 @@
   widget ||= @widget
   script = "<script type='text/javascript' src='#{widget_url(widget, 'stack')}'></script>"
 
-.row
-  .col-md-4.well.badge_form
-    %form.styled.customized_stack_badge
-      %fieldset
-        .control-group
-          %label.control-label.required= t('.badge_title')
-          .controls
-            %input.title{ type: 'text', value: widget.stack.friendly_name }
-        .control-group
-          %label.control-label= t('.icon_size')
-          %label.radio{ for: :small_icon }
-            = t('.small')
-            %input#small_icon{ type: 'radio', checked: 'checked', value: 16, name: 'icon_size' }
-          %label.radio{ for: :medium_icon }
-            = t('.medium')
-            %input#medium_icon{ type: 'radio', name: 'icon_size', value: 24 }
-        .control-group
-          %label.control-label= t('.badge_width')
-          .controls
-            %label.radio
-              %input.radio_button#pixels{ type: 'radio', name: 'badge_width_unit' }
-              %input.input-mini-num.pull-left{ type: 'text', size: 4, disabled: 'disabled', value: '214' }
-              %span.help-inline= t('.wide')
-              .clearfix
-            %label.radio
-              %input.radio_button#icons{ type: 'radio', checked: 'checked', name: 'badge_width_unit' }
-              %input.input-mini-num.pull-left.icons{ type: 'text', size: 4, value: widget.initial_icons_width }
-              %span.help-inline= t('.icons')
-              .clearfix
-  .col-md-6.margin_left_10
-    %h4.margin_bottom_5.margin_top_15= t('.preview')
-    .preview
+.widget-card
+  .widget-card-header
+    .widget-card-icon
+      %i.fa.fa-clone
+    %h3.widget-card-title= t('.badge_title')
 
-  .col-md-7.embed.javascript.margin_left_10
-    %p &nbsp;
-    %h4.margin_bottom_5= t('.embed')
-    %span.help-block= t('.hint')
-    %pre{ id: normal_stack_widgets_url(widget.stack) }
+  .widget-card-body.stack-widget-body
+    .stack-widget-customizer
+      %form.styled.customized_stack_badge
+        .stack-widget-field
+          %label.widget-code-label{ for: 'badge_title_input' }= t('.badge_title')
+          %input.title.stack-widget-text-input#badge_title_input{ type: 'text', value: widget.stack.friendly_name }
+
+        .stack-widget-field
+          %label.widget-code-label= t('.icon_size')
+          .stack-widget-radios
+            %label.stack-widget-radio-label{ for: :small_icon }
+              %input#small_icon{ type: 'radio', checked: 'checked', value: 16, name: 'icon_size' }
+              = t('.small')
+            %label.stack-widget-radio-label{ for: :medium_icon }
+              %input#medium_icon{ type: 'radio', name: 'icon_size', value: 24 }
+              = t('.medium')
+
+        .stack-widget-field
+          %label.widget-code-label= t('.badge_width')
+          .stack-widget-width-options
+            %label.stack-widget-radio-label
+              %input.radio_button#pixels{ type: 'radio', name: 'badge_width_unit' }
+              %input.input-mini-num{ type: 'text', size: 4, disabled: 'disabled', value: '214', 'aria-label' => t('.wide') }
+              %span.stack-widget-unit= t('.wide')
+            %label.stack-widget-radio-label
+              %input.radio_button#icons{ type: 'radio', checked: 'checked', name: 'badge_width_unit' }
+              %input.input-mini-num.icons{ type: 'text', size: 4, value: widget.initial_icons_width, 'aria-label' => t('.icons') }
+              %span.stack-widget-unit= t('.icons')
+
+    .stack-widget-preview-panel
+      %h5.widget-code-label= t('.preview')
+      .preview.widget-preview-inner
+
+  .stack-widget-embed.embed.javascript
+    %h5.widget-code-label= t('.embed')
+    %p.widget-code-desc= t('.hint')
+    %pre.widget-pre{ id: normal_stack_widgets_url(widget.stack) }
       = script

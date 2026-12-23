@@ -23,6 +23,7 @@ module AvatarHelper
     src = avatar_img_path(who, size)
     fallback = anonymous_image_url(size)
     attrs = { width: size, height: size, style: options[:style], class: options[:class] || 'avatar',
+              alt: avatar_title(who),
               onerror: 'this.onerror=null;this.src=this.dataset.fallback',
               data: { fallback: fallback } }
     attrs[:itemprop] = options[:itemprop] if options[:itemprop]

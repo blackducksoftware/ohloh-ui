@@ -53,8 +53,9 @@ class AddGithubCodeLocations
   end
 
   def git_branch(url)
-    out, _err, _status = Open3.capture3("git ls-remote --symref #{url} HEAD | head -1 | awk '{print $2}'")
-    out.strip.gsub('refs/heads/', '')
+    out, _err, _status = Open3.capture3('git', 'ls-remote', '--symref', url, 'HEAD')
+    first_line = out.lines.first.to_s
+    first_line.split[1].to_s.sub('refs/heads/', '')
   end
 
   def code_location_uri

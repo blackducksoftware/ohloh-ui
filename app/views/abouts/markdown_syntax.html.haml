@@ -8,7 +8,7 @@
     Open Hub supports rich syntax in its forums. The syntax we use is called 'Markdown'.
     There are several libraries that support this syntax. Here's a reference:
 
-  %h4 Phrase Emphasis
+  %h2 Phrase Emphasis
   %code
     *italic*   **bold**
     %br
@@ -16,13 +16,13 @@
   %hr.one
 
 .inset
-  %h4 Links
-  %h6.soft Inline
+  %h2 Links
+  %h3.soft Inline
   %code
     An [example](http://url.com/ "Title")
   %br
   %br
-  %h6.soft Reference-style labels (titles are optional)
+  %h3.soft Reference-style labels (titles are optional)
   %code
     An [example][id]. Then, anywhere
     %br
@@ -32,11 +32,11 @@
   %hr.one
 
 .inset
-  %h4 Images
-  %h6.soft Inline (titles are optional)
+  %h2 Images
+  %h3.soft Inline (titles are optional)
   %code ![alt text](/path/img.jpg "Title")
   %hr.one
-  %h6.soft Reference-style
+  %h3.soft Reference-style
   %code
     ![alt text][id]
     %br
@@ -44,8 +44,8 @@
   %hr.one
 
 .inset
-  %h4 Headers
-  %h6.soft Setext-style
+  %h2 Headers
+  %h3.soft Setext-style
   %code
     Header 1
     %br
@@ -55,7 +55,7 @@
     %br
     \--------
   %hr.one
-  %h6.soft atx-style (closing #'s are optional)
+  %h3.soft atx-style (closing #'s are optional)
   %code
     \# Header 1 #
     %br
@@ -65,20 +65,20 @@
   %hr.one
 
 .inset
-  %h4 Lists
-  %h6.soft Ordered, without paragraphs
+  %h2 Lists
+  %h3.soft Ordered, without paragraphs
   %code
     1.  Foo
     %br
     2.  Bar
   %hr.one
-  %h6.soft Unordered
+  %h3.soft Unordered
   %code
     \*   A list item.
     %br
     \*   Bar
   %hr.one
-  %h6.soft You can nest them
+  %h3.soft You can nest them
   %code
     \* Abacus
     %br
@@ -98,7 +98,7 @@
   %hr.one
 
 .inset
-  %h4 Blockquotes
+  %h2 Blockquotes
   %code
     &gt; Email-style angle brackets
     %br
@@ -117,7 +117,7 @@
   %hr.one
 
 .inset
-  %h4 Code Spans
+  %h2 Code Spans
   %code
     `&lt;code&gt;` spans are delimited by backticks.
     %br
@@ -125,7 +125,7 @@
   %hr.one
 
 .inset
-  %h4 Preformatted Code Blocks
+  %h2 Preformatted Code Blocks
   %p Indent every line of a code block by at least 4 spaces or 1 tab.
   %code
     This is a normal paragraph.
@@ -136,7 +136,7 @@
   %hr.one
 
 .inset
-  %h4 Horizontal Rules
+  %h2 Horizontal Rules
   %p Three or more dashes or asterisks
   %code
     \---
@@ -147,7 +147,7 @@
   %hr.one
 
 .inset
-  %h4 Manual Line Breaks
+  %h2 Manual Line Breaks
   %p End a line with two or more spaces:
   %code
     Roses are red,&lt;space&gt;&lt;space&gt;

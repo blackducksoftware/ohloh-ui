@@ -1,6 +1,6 @@
 - unless defined?(HIDE_BADGE) && HIDE_BADGE == true
-  %a.promo{ href: href }
+  %a.promo.oh-card{ href: href }
     .inset
-      %h6= t('.embed')
+      %p.widget-embed-label= t('.embed')
       %p.soft= t('.show')
       .widget_preview= render partial: 'stack_widgets/normal_inner', locals: widget_params.merge(ref: 'sample')

@@ -35,6 +35,13 @@ describe CodeSet do
     end
   end
 
+  describe '.oldest_code_set' do
+    it 'builds a valid relation covering join and condition methods' do
+      result = CodeSet.oldest_code_set
+      _(result).must_be_kind_of ActiveRecord::Relation
+    end
+  end
+
   describe '.ransackable_associations' do
     it 'should return authorizable ransackable associations' do
       expected_associations = %w[commits fyles sloc_sets clumps jobs]

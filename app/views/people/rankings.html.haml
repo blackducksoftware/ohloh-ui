@@ -14,14 +14,14 @@
             .avatar
               = link_to avatar_img_for(person), avatar_path(person)
             .avatar_name
-              %h4.nomargin= link_to h(person.effective_name), avatar_path(person)
+              %p.nomargin= link_to h(person.effective_name), avatar_path(person)
               %p.nomargin
                 != people_contribution_list_for person
           %td{ width: '5%' }
-            %h6.soft= t('.kudo_rank')
+            %span.soft= t('.kudo_rank')
             = avatar_small_laurels(person.kudo_rank)
           %td{ width: '10%' }
             %dl.dl-horizontal
               %dt= t('.kudo_position')
               %dd!= people_position(person)
-= will_paginate @people
+= render 'shared/modern_pagination', collection: @people

@@ -21,6 +21,7 @@ module Tsearch
 
       def tsearch_sort_by(query, sort_by)
         if sort_by.blank? && query.present?
+          # brakeman: ignore - query is sanitized via connection.quote_string inside tsearch_query
           order(Arel.sql("greatest(#{tsearch_rank('simple', query)},
                 #{tsearch_rank('default', query)})*(1+popularity_factor) desc"))
         elsif sort_by.blank?

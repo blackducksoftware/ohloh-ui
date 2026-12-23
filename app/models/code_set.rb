@@ -52,7 +52,8 @@ class CodeSet < FisBase
              join analyses on best_analysis_id = analyses.id')
         .where(projects: { deleted: false })
         .where(code_set_conditions)
-        .where(Job.where("status != #{Job::STATUS_COMPLETED} AND jobs.code_location_id = code_locations.id").exists.not)
+        .where(Job.where("status != #{Job::STATUS_COMPLETED} AND jobs.code_location_id = code_locations.id")
+                   .arel.exists.not)
         .order('code_sets.logged_at nulls first')
         .limit(1)
     end
