@@ -18,6 +18,11 @@ class PasswordResetsController < Clearance::PasswordsController
              .find_by(login: params[:account_id], confirmation_token: token.to_s)
   end
 
+  def flash_failure_after_update
+    errors = @user&.errors&.messages_for(:password)
+    flash.now[:error] = errors.present? ? errors.join(' ') : t('flashes.failure_after_update')
+  end
+
   def flash_failure_when_forbidden
     flash.now[:error] = t('passwords.token_expired_error')
   end

@@ -201,5 +201,60 @@ class PasswordResetsControllerTest < ActionController::TestCase
       assert_template 'passwords/new'
       _(flash[:error]).must_equal I18n.t('passwords.token_expired_error')
     end
+
+    it 'must show length error when password is too short' do
+      account = create(:account)
+      account.update!(confirmation_token: Clearance::Token.new)
+
+      put :update, params: { account_id: account.login, token: account.confirmation_token,
+                             password_reset: { password: 'Short1!' } }
+
+      assert_template 'passwords/edit'
+      _(flash[:error]).must_include I18n.t('activerecord.errors.models.account.attributes.password.too_short')
+    end
+
+    it 'must show format error when password is missing required characters' do
+      account = create(:account)
+      account.update!(confirmation_token: Clearance::Token.new)
+
+      put :update, params: { account_id: account.login, token: account.confirmation_token,
+                             password_reset: { password: 'alllowercasepassword' } }
+
+      assert_template 'passwords/edit'
+      _(flash[:error]).must_include I18n.t('activerecord.errors.models.account.attributes.password.invalid_format')
+    end
+
+    it 'must show both errors when password is too short and has invalid format' do
+      account = create(:account)
+      account.update!(confirmation_token: Clearance::Token.new)
+
+      put :update, params: { account_id: account.login, token: account.confirmation_token,
+                             password_reset: { password: 'short' } }
+
+      assert_template 'passwords/edit'
+      _(flash[:error]).must_include I18n.t('activerecord.errors.models.account.attributes.password.too_short')
+      _(flash[:error]).must_include I18n.t('activerecord.errors.models.account.attributes.password.invalid_format')
+    end
+
+    it 'must show blank error when password is empty' do
+      account = create(:account)
+      account.update!(confirmation_token: Clearance::Token.new)
+
+      put :update, params: { account_id: account.login, token: account.confirmation_token,
+                             password_reset: { password: '' } }
+
+      assert_template 'passwords/edit'
+      _(flash[:error]).must_include I18n.t('activerecord.errors.models.account.attributes.password.blank')
+    end
+
+    it 'must redirect on successful password update' do
+      account = create(:account)
+      account.update!(confirmation_token: Clearance::Token.new)
+
+      put :update, params: { account_id: account.login, token: account.confirmation_token,
+                             password_reset: { password: PasswordGenerator.generate } }
+
+      assert_redirected_to Clearance.configuration.redirect_url
+    end
   end
 end
